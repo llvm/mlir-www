@@ -216,6 +216,14 @@ The MQT Compiler Collection is an MLIR-based framework in MQT Core for quantum
 and classical compilation. It provides quantum dialects, transformations, and
 interoperability with formats and tools across the quantum software ecosystem.
 
+## [NEX](https://github.com/sae-ru/NEX)
+
+NEX uses MLIR to lower checked programs to LLVM IR for native compilation.
+Its [compiler](https://github.com/sae-ru/NEX/blob/v1.1.0/src/backend.cpp#L1470-L1495)
+converts arithmetic, functions, memory references, and control flow. Run
+`nex emit examples/arithmetic.nex --kind mlir` to inspect the
+[arithmetic example](https://github.com/sae-ru/NEX/blob/v1.1.0/examples/arithmetic.nex).
+
 ## [Numba-MLIR](https://github.com/numba/numba-mlir)
 
 Numba-MLIR is a proof-of-concept Numba backend that uses MLIR for CPU and GPU
