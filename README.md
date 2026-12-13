@@ -1,6 +1,6 @@
 # MLIR WWW
 
-This contains the source code for https://mlir.llvm.org/ ; which is rendered
+This contains the source code for https://mlir.llvm.com/ ; which is rendered
 from the `gh-pages` branch of the same repo using GitHub pages.
 
 To contribute, feel free to fork this repository and send a pull-request.
