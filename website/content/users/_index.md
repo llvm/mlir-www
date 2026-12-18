@@ -19,6 +19,10 @@ Accera is a research compiler and Python library from Microsoft Research for
 scheduling compute-intensive loop nests. It translates programs through MLIR
 pipelines to produce optimized binaries for target platforms.
 
+## [AirR](https://github.com/airr-lang/airr)
+
+AirR is a proof-directed systems programming language targeting CPUs, GPUs, and TPUs. It supports importing mathematical theorems from Lean 4 and generates Rust code from verified programs. AirR leverages MLIR for CPU JIT compilation and StableHLO/XLA for heterogeneous tensor execution.
+
 ## [Allo](https://github.com/cornell-zhang/allo)
 
 Allo is a Python-embedded language and compiler for accelerator design. It uses
