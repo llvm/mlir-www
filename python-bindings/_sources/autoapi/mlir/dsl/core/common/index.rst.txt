@@ -1,0 +1,175 @@
+mlir.dsl.core.common
+====================
+
+.. py:module:: mlir.dsl.core.common
+
+.. autoapi-nested-parse::
+
+   
+   The active trace and errors reported by the DSL authoring layer.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   mlir.dsl.core.common._active_dsl
+   mlir.dsl.core.common._TRUE_VALUES
+   mlir.dsl.core.common._FALSE_VALUES
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   mlir.dsl.core.common.DSLBaseError
+   mlir.dsl.core.common.DSLRuntimeError
+   mlir.dsl.core.common.DSLUserCodeError
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   mlir.dsl.core.common.DiagId
+   mlir.dsl.core.common._Fields
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   mlir.dsl.core.common.get_current_dsl
+   mlir.dsl.core.common.in_trace
+   mlir.dsl.core.common.activate_dsl
+   mlir.dsl.core.common.get_bool_env_var
+
+
+Module Contents
+---------------
+
+.. py:class:: DiagId
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   
+   Generic enumeration.
+
+   Derive from this class to define new enumerations.
+
+
+   .. py:attribute:: CALL_NOT_CALLABLE
+      :value: '{decorator} requires a Python function, got {got}'
+
+
+
+   .. py:attribute:: CALL_ARGUMENTS
+      :value: '{function_name}: {detail}'
+
+
+
+   .. py:attribute:: CALL_PLUGIN_REQUIRED
+      :value: '{name} needs {plugin}. {fix}'
+
+
+
+   .. py:attribute:: SCOPE_UNBOUND_NAME_IN_TRACE
+      :value: '{function_name}: unbound name {var}'
+
+
+
+   .. py:attribute:: TYPE_RETURN_MISMATCH
+      :value: 'A traced function must return None, got {got}'
+
+
+
+.. py:data:: _active_dsl
+   :type:  contextvars.ContextVar[Any]
+
+.. py:function:: get_current_dsl() -> Any
+
+   
+   Return the DSL whose function is being traced, or None.
+
+
+.. py:function:: in_trace() -> bool
+
+   
+   Whether a decorated call should inline into an existing trace.
+
+
+.. py:function:: activate_dsl(dsl: Any) -> collections.abc.Generator[None, None, None]
+
+.. py:exception:: DSLBaseError
+
+   Bases: :py:obj:`Exception`
+
+
+   
+   Base exception for DSL configuration and user program errors.
+
+
+.. py:exception:: DSLRuntimeError
+
+   Bases: :py:obj:`DSLBaseError`
+
+
+   
+   A malformed DSL configuration or unsupported authoring request.
+
+
+.. py:class:: _Fields
+
+   Bases: :py:obj:`dict`
+
+
+   
+   Template fields; a missing one renders as ``{name}``.
+
+
+   .. py:method:: __missing__(key: str) -> str
+
+
+.. py:exception:: DSLUserCodeError(diag_id: mlir.dsl.core.diagnostics.DiagId, **fields: Any)
+
+   Bases: :py:obj:`DSLBaseError`
+
+
+   
+   An invalid decorated function or call, with a stable diagnostic ID.
+
+
+   .. py:attribute:: diag_id
+
+
+   .. py:attribute:: fields
+
+
+   .. py:method:: __str__() -> str
+
+      
+      Return str(self).
+
+
+
+.. py:data:: _TRUE_VALUES
+   :value: ('1', 'true', 'yes', 'on')
+
+
+.. py:data:: _FALSE_VALUES
+   :value: ('0', 'false', 'no', 'off')
+
+
+.. py:function:: get_bool_env_var(name: str, default: bool = False) -> bool
+
+   
+   Read a boolean environment switch, case-insensitive; unset or empty
+   is ``default``.
+
+
