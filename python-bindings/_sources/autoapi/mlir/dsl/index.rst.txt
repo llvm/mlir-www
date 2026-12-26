@@ -1,0 +1,323 @@
+mlir.dsl
+========
+
+.. py:module:: mlir.dsl
+
+.. autoapi-nested-parse::
+
+   
+   Author Python DSLs whose functions build MLIR through decorator plugins.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/mlir/dsl/core/index
+   /autoapi/mlir/dsl/plugins/index
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   mlir.dsl.DSLRuntimeError
+   mlir.dsl.DSLUserCodeError
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   mlir.dsl.BaseDSL
+   mlir.dsl.DecoratorPlugin
+   mlir.dsl.Plugin
+   mlir.dsl.PluginSet
+
+
+Package Contents
+----------------
+
+.. py:exception:: DSLRuntimeError
+
+   Bases: :py:obj:`DSLBaseError`
+
+
+   
+   A malformed DSL configuration or unsupported authoring request.
+
+
+.. py:exception:: DSLUserCodeError(diag_id: mlir.dsl.core.diagnostics.DiagId, **fields: Any)
+
+   Bases: :py:obj:`DSLBaseError`
+
+
+   
+   An invalid decorated function or call, with a stable diagnostic ID.
+
+
+   .. py:attribute:: diag_id
+
+
+   .. py:attribute:: fields
+
+
+   .. py:method:: __str__() -> str
+
+      
+      Return str(self).
+
+
+
+.. py:class:: BaseDSL(*, name: str | None = None)
+
+   
+   A DSL's decorator lifecycle and dialect-independent tracing services.
+
+
+   .. py:attribute:: plugins
+      :type:  ClassVar[mlir.dsl.core.plugin.PluginSet]
+
+
+   .. py:attribute:: _name_mangling_prefix
+      :type:  ClassVar[str]
+      :value: ''
+
+
+
+   .. py:attribute:: _max_symbol_length
+      :type:  ClassVar[int]
+      :value: 180
+
+
+
+   .. py:method:: __init_subclass__(**kwargs: Any) -> None
+      :classmethod:
+
+
+      
+      Install the decorators of the ``PluginSet`` of this class.
+
+      A subclass without its own ``PluginSet`` inherits its parent's. A
+      ``PluginSet`` on a subclass lists every decorator of its parents; to
+      add one: ``PluginSet(decorators=(*Parent.plugins.decorators, Foo()))``.
+      A plugin of the same ``decorator_name`` overrides the parent's.
+
+
+
+   .. py:method:: _check_inherited_decorators() -> None
+      :classmethod:
+
+
+      
+      Reject a ``PluginSet`` that drops a decorator of a base class; a
+      base holds the decorators of its own bases.
+
+
+
+   .. py:attribute:: name
+      :value: None
+
+
+
+   .. py:method:: _get_dsl() -> BaseDSL
+      :classmethod:
+
+
+      
+      The instance behind the decorators of ``cls``, created on first use.
+
+
+
+   .. py:method:: _make_decorator(kind: str, location: DSLLocation, *decorator_args: Any, **decorator_kwargs: Any) -> Any
+      :classmethod:
+
+
+      
+      Validate and wrap a function. A call resolves the DSL instance and
+      dispatches to its decorator plugin.
+
+      Capture the decorator's source location, not its frame: the wrapper
+      outlives the decorating call.
+
+
+
+   .. py:method:: _decorator_classmethod(kind: str) -> Any
+      :classmethod:
+
+
+      
+      The ``@kind`` decorator of a decorator plugin: a classmethod, so it
+      binds the class it is accessed through, a subclass included.
+
+
+
+   .. py:method:: _dispatch_decorated(func: Any, *args: Any, **kwargs: Any) -> Any
+      :classmethod:
+
+
+      
+      Dispatch to the decorator plugin: ``call_in_trace`` inside a trace,
+      ``call`` outside one. A missing plugin is diagnosed.
+
+
+
+   .. py:method:: get_location_from_frame(frame: Any) -> DSLLocation
+      :staticmethod:
+
+
+      
+      The :class:``DSLLocation`` of the Python ``frame`` (a decorator's call site).
+
+
+
+   .. py:method:: get_ir_location(location: DSLLocation | None = None) -> Any
+
+      
+      Convert a Python source location to a named MLIR location.
+
+
+
+   .. py:method:: _get_function_bound_args(sig: inspect.Signature, function_name: str, *args: Any, **kwargs: Any) -> inspect.BoundArguments
+
+      
+      Bind the call's arguments to the signature and apply defaults.
+
+
+
+   .. py:method:: _canonicalize_args(bound_args: inspect.BoundArguments) -> tuple[tuple[Any, Ellipsis], dict[str, Any]]
+
+      
+      Separate bound arguments into positional and keyword arguments.
+
+
+
+   .. py:method:: _get_signature(func: collections.abc.Callable[Ellipsis, Any]) -> inspect.Signature
+
+      
+      Read the function signature and resolve string annotations.
+
+
+
+   .. py:method:: mangle_name(function_name: str, bound: inspect.BoundArguments) -> str
+
+      
+      Append each Python argument to the function symbol, in signature
+      order: every ``*args`` value, then each ``**kwargs`` key and value in
+      call order, the order the body reads them in.
+
+
+
+   .. py:method:: trace_body(entry: mlir.dsl.core.plugin.DecoratorPlugin, name: str, func: collections.abc.Callable[Ellipsis, Any], args: tuple[Any, Ellipsis], kwonlyargs: dict[str, Any], *, loc: Any = None) -> tuple[Any, mlir.ir.Block, Any]
+
+      
+      Build the entry op and run the Python body at its insertion point.
+
+
+
+   .. py:method:: generate_original_ir(entry: mlir.dsl.core.plugin.DecoratorPlugin, func: collections.abc.Callable[Ellipsis, Any], function_name: str, args: tuple[Any, Ellipsis], kwonlyargs: dict[str, Any], sig: inspect.Signature, loc: mlir.ir.Location | None = None) -> mlir.ir.Module
+
+      
+      Trace one function into a fresh module and verify the completed IR.
+
+
+
+   .. py:method:: run(entry: mlir.dsl.core.plugin.DecoratorPlugin, func: collections.abc.Callable[Ellipsis, Any], *args: Any, **kwargs: Any) -> None
+
+      
+      Bind Python arguments, trace the function, and optionally print its IR.
+
+
+
+.. py:class:: DecoratorPlugin
+
+   Bases: :py:obj:`Plugin`
+
+
+   
+   A decorator and the function-entry operations its Python body uses.
+
+
+   .. py:attribute:: role
+      :type:  ClassVar[str]
+      :value: 'decorators'
+
+
+
+   .. py:attribute:: decorator_name
+      :type:  ClassVar[str]
+      :value: 'jit'
+
+
+
+   .. py:method:: call(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called outside a trace. The
+      default traces ``func`` into a new module. The return value is what
+      the user's call returns.
+
+
+
+   .. py:method:: call_in_trace(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called inside a trace. The
+      default inlines the body: it calls ``func`` at the insertion point.
+
+
+
+   .. py:method:: generate_func_op(name: str, arg_types: list[Any], loc: Any = None) -> tuple[Any, mlir.ir.Block]
+
+      
+      Runs once per trace, before the body. Create the function op ``name``
+      taking ``arg_types``; return it and its entry block.
+
+
+
+   .. py:method:: generate_return(op: Any, values: list[Any], loc: Any = None) -> None
+
+      
+      Runs once per trace, after the body, at the end of the entry
+      block. Create the terminator of ``op`` that returns ``values``.
+
+
+
+.. py:class:: Plugin
+
+   
+   Base class of the plugins a DSL lists in its ``PluginSet``.
+
+
+   .. py:attribute:: role
+      :type:  ClassVar[str]
+      :value: ''
+
+
+
+   .. py:method:: _unsupported(what: str) -> Any
+
+
+.. py:class:: PluginSet
+
+   
+   The plugins of a DSL: its decorators.
+
+
+   .. py:attribute:: decorators
+      :type:  tuple[DecoratorPlugin, Ellipsis]
+      :value: ()
+
+
+
+   .. py:method:: __post_init__() -> None
+
+
+   .. py:method:: decorator(decorator_name: str) -> DecoratorPlugin | None
+
+

@@ -1,0 +1,133 @@
+mlir.dsl.core.plugin
+====================
+
+.. py:module:: mlir.dsl.core.plugin
+
+.. autoapi-nested-parse::
+
+   
+   Plugin lifecycle and the decorator entry protocol.
+
+   A DSL names the decorators it provides in a PluginSet. The entry plugin
+   creates a function op and its terminator; BaseDSL traces the Python body
+   inside that function. This layer has no dependency on a particular dialect.
+
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   mlir.dsl.core.plugin.DSLRuntimeError
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   mlir.dsl.core.plugin.Plugin
+   mlir.dsl.core.plugin.DecoratorPlugin
+   mlir.dsl.core.plugin.PluginSet
+
+
+Module Contents
+---------------
+
+.. py:exception:: DSLRuntimeError
+
+   Bases: :py:obj:`DSLBaseError`
+
+
+   
+   A malformed DSL configuration or unsupported authoring request.
+
+
+.. py:class:: Plugin
+
+   
+   Base class of the plugins a DSL lists in its ``PluginSet``.
+
+
+   .. py:attribute:: role
+      :type:  ClassVar[str]
+      :value: ''
+
+
+
+   .. py:method:: _unsupported(what: str) -> Any
+
+
+.. py:class:: DecoratorPlugin
+
+   Bases: :py:obj:`Plugin`
+
+
+   
+   A decorator and the function-entry operations its Python body uses.
+
+
+   .. py:attribute:: role
+      :type:  ClassVar[str]
+      :value: 'decorators'
+
+
+
+   .. py:attribute:: decorator_name
+      :type:  ClassVar[str]
+      :value: 'jit'
+
+
+
+   .. py:method:: call(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called outside a trace. The
+      default traces ``func`` into a new module. The return value is what
+      the user's call returns.
+
+
+
+   .. py:method:: call_in_trace(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called inside a trace. The
+      default inlines the body: it calls ``func`` at the insertion point.
+
+
+
+   .. py:method:: generate_func_op(name: str, arg_types: list[Any], loc: Any = None) -> tuple[Any, mlir.ir.Block]
+
+      
+      Runs once per trace, before the body. Create the function op ``name``
+      taking ``arg_types``; return it and its entry block.
+
+
+
+   .. py:method:: generate_return(op: Any, values: list[Any], loc: Any = None) -> None
+
+      
+      Runs once per trace, after the body, at the end of the entry
+      block. Create the terminator of ``op`` that returns ``values``.
+
+
+
+.. py:class:: PluginSet
+
+   
+   The plugins of a DSL: its decorators.
+
+
+   .. py:attribute:: decorators
+      :type:  tuple[DecoratorPlugin, Ellipsis]
+      :value: ()
+
+
+
+   .. py:method:: __post_init__() -> None
+
+
+   .. py:method:: decorator(decorator_name: str) -> DecoratorPlugin | None
+
+
