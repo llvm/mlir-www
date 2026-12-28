@@ -2,10 +2,14 @@
 <nav class="pagination">
 {{- template "pagination" dict "menu" .Site.Home "currentnode" $currentNode "menu_exclusion" .Site.Params.menu_exclusion -}}
 {{- with ($.Scratch.Get "prevPage") -}}
-<a class="nav nav-prev" href="{{ .Permalink }}" title="{{ .Title }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Prev - {{ .Title }}</a>
+  {{- $title := .Title -}}
+  {{- if not $title -}}{{- with .File -}}{{- $title = .ContentBaseName -}}{{- end -}}{{- end -}}
+<a class="nav nav-prev" href="{{ .Permalink }}" title="{{ $title }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Prev - {{ $title }}</a>
 {{ end -}}
 {{- with ($.Scratch.Get "nextPage") -}}
-<a class="nav nav-next" href="{{ .Permalink }}" title="{{ .Title }}">Next - {{ .Title }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  {{- $title := .Title -}}
+  {{- if not $title -}}{{- with .File -}}{{- $title = .ContentBaseName -}}{{- end -}}{{- end -}}
+<a class="nav nav-next" href="{{ .Permalink }}" title="{{ $title }}">Next - {{ $title }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 {{- end }}
 </nav>
 
