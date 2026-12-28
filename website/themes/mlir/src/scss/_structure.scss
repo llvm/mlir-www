@@ -12,6 +12,8 @@ body {
 	height: 100%;
 	@include grid($flex-flow: column nowrap);
 	margin: auto;
+	border-left: solid 1px #eee;
+	border-right: solid 1px #eee;
 }
 
 .content-container {

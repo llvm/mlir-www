@@ -1,6 +1,6 @@
 header {
-	color: var(--custom-font-color, #fff);
-	background: var(--custom-background-color, #1D3C5D);
+	color: var(--custom-font-color, #000);
+	background: var(--custom-background-color, #FFFFFF);
 	padding: .5rem $default-padding;
 
 	h1 {
@@ -24,7 +24,7 @@ header {
 
 .global-menu {
 	color: var(--custom-font-color, #fff);
-	background: var(--custom-background-color, #1D3C5D);
+	background: var(--custom-background-color, #173559);
 	padding: .2rem $default-padding;
 
 	ul {
@@ -48,7 +48,7 @@ header {
 
 		li {
 			padding: .2rem $default-padding;
-			background: var(--custom-background-color, #1D3C5D);
+			background: var(--custom-background-color, #4E96D1);
 			width: 140px;
 			font-size: 80%;
 			a {
@@ -118,11 +118,6 @@ main {
 	}
 }
 
-.container {
-        border-left: solid 1px #eee;
-        border-right: solid 1px #eee;
-}
-
 .sidebar {
 	font-size: 90%;
 	background: $sidebar-background-color;
@@ -132,6 +127,7 @@ main {
 		list-style: none;
 		padding: 0;
 		margin: 0;
+		margin-left: 10px;
 	}
 
 	a {
@@ -151,10 +147,10 @@ main {
 	}
 
 	nav > ul > li li a {
-		padding-left: 2rem;
+		padding-left: 1rem;
 	}
 	nav > ul ul > li li a {
-		padding-left: 3rem;
+		padding-left: 1rem;
 	}
 
 	@media screen and (max-width: #{map-get($default-breakpoints, xs )} ) {
@@ -209,4 +205,13 @@ footer {
 	font-size: 80%;
 	text-align: right;
 	color: #999;
+}
+
+/* custom MLIR
+ */
+
+a.headline-hash {
+	color: #555;
+	text-decoration: none;
+	text-style: italic;
 }
