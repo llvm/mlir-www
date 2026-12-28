@@ -91,6 +91,17 @@ process_included_docs() {
   for val in $included_files; do
       rm "$output_path/$(echo $val | sed -E 's/^.*\:[0-9]+\:(.*)$/\1/g')" || true
   done
+
+  # Ensure any remaining un-included docs without an H1 heading still get a
+  # non-empty title instead of rendering blank sidebar/pagination links.
+  find "$output_path" -name "*.md" ! -name "_index.md" | while read -r file; do
+      if [[ "$(sed -n '2p' "$file")" == 'title: ""' ]]; then
+          rel=$(realpath --relative-to="$output_path" "$file")
+          fallback=$(basename "${file%.md}")
+          echo "WARNING: '$rel' has no '# ' heading and was not included; using fallback title '$fallback'" >&2
+          sed -e "2s/^title: \"\"$/title: \"$fallback\"/" "$file" > "$file.tmp" && mv -- "$file.tmp" "$file"
+      fi
+  done
 }
 
 solve_name_conflict() {
