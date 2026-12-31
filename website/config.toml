@@ -1,5 +1,5 @@
 baseURL = "https://mlir.llvm.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "MLIR"
 theme = "mlir"
 
@@ -114,6 +114,9 @@ disablePathToLower = true
 
 [markup]
   [markup.goldmark]
+    [markup.goldmark.extensions]
+      # Avoid single-tilde strikethrough mangling `~` spacing in MathJax (e.g. QuantDialect).
+      strikethrough = false
     [markup.goldmark.renderer]
       hardWraps = false
       unsafe = true

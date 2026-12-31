@@ -1,7 +1,6 @@
-{{- with .Site.Params.github_doc_repository -}}
-{{ $file := $.File.Path }}
-{{- if hasPrefix $file "docs/" }}
-{{ else -}}
-<a href="{{ . }}/edit/main/website/content/{{ $.File.Path }}" class="edit-page"><i class="fas fa-pen-square"></i> Edit on GitHub</a>
-{{ end -}}
+{{- $repo := .Site.Params.github_doc_repository -}}
+{{- if and $repo .File -}}
+{{- if not (hasPrefix .File.Path "docs/") -}}
+<a href="{{ $repo }}/edit/main/website/content/{{ .File.Path }}" class="edit-page"><i class="fas fa-pen-square"></i> Edit on GitHub</a>
+{{- end -}}
 {{- end -}}

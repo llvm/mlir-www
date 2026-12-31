@@ -24,14 +24,13 @@
   {{- $numberOfPages := (add (len .Pages) (len .Sections)) -}}
   {{- $title := .Title -}}
   {{- if not $title -}}{{- with .File -}}{{- $title = .ContentBaseName -}}{{- end -}}{{- end -}}
-<li class="{{ if .IsAncestor $currentNode }}parent{{ end }}{{ if eq .File.UniqueID $currentNode.File.UniqueID }} active{{ end }}{{ if ne $numberOfPages 0 }} has-sub-menu{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ $title }}{{ safeHTML .Params.Post }}{{ if ne $numberOfPages 0 }}{{ if .IsAncestor $currentNode }}<span class="mark opened">-</span>{{ else }}<span class="mark closed">+</span>{{ end }}{{ end }}</a>
+<li class="{{ if .IsAncestor $currentNode }}parent{{ end }}{{ if eq . $currentNode }} active{{ end }}{{ if ne $numberOfPages 0 }} has-sub-menu{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ $title }}{{ safeHTML .Params.Post }}{{ if ne $numberOfPages 0 }}{{ if .IsAncestor $currentNode }}<span class="mark opened">-</span>{{ else }}<span class="mark closed">+</span>{{ end }}{{ end }}</a>
   {{ if ne $numberOfPages 0 }}
 <ul class="sub-menu">
-    {{- .Scratch.Set "pages" .Pages -}}
+    {{- $pages := .Pages -}}
     {{- if .Sections -}}
-      {{- .Scratch.Set "pages" (.Pages | union .Sections) -}}
+      {{- $pages = .Pages | union .Sections -}}
     {{- end -}}
-    {{- $pages := (.Scratch.Get "pages") -}}
     {{- if eq .Site.Params.ordersectionsby "title" -}}
       {{- range $pages.ByTitle -}}
         {{- if and .Params.hidden (not $.showhidden) -}}
@@ -55,7 +54,7 @@
   {{- if not .Params.Hidden -}}
   {{- $title := .Title -}}
   {{- if not $title -}}{{- with .File -}}{{- $title = .ContentBaseName -}}{{- end -}}{{- end -}}
-<li class="{{ if eq .File.UniqueID $currentNode.File.UniqueID }}active{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ $title }}{{ safeHTML .Params.Post }}</a></li>
+<li class="{{ if eq . $currentNode }}active{{ end }}"><a href="{{ .Permalink }}">{{ safeHTML .Params.Pre }}{{ $title }}{{ safeHTML .Params.Post }}</a></li>
   {{- end -}}
 {{ end -}}
 {{ end -}}
