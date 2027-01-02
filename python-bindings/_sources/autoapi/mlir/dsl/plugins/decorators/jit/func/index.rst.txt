@@ -1,0 +1,103 @@
+mlir.dsl.plugins.decorators.jit.func
+====================================
+
+.. py:module:: mlir.dsl.plugins.decorators.jit.func
+
+.. autoapi-nested-parse::
+
+   
+   The @jit entry plugin: trace a Python function into func.func.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   mlir.dsl.plugins.decorators.jit.func.DecoratorPlugin
+   mlir.dsl.plugins.decorators.jit.func.Jit
+
+
+Module Contents
+---------------
+
+.. py:class:: DecoratorPlugin
+
+   Bases: :py:obj:`Plugin`
+
+
+   
+   A decorator and the function-entry operations its Python body uses.
+
+
+   .. py:attribute:: role
+      :type:  ClassVar[str]
+      :value: 'decorators'
+
+
+
+   .. py:attribute:: decorator_name
+      :type:  ClassVar[str]
+      :value: 'jit'
+
+
+
+   .. py:method:: call(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called outside a trace. The
+      default traces ``func`` into a new module. The return value is what
+      the user's call returns.
+
+
+
+   .. py:method:: call_in_trace(dsl: mlir.dsl.core.dsl.BaseDSL, func: Any, *args: Any, **kwargs: Any) -> Any
+
+      
+      Runs when a decorated function is called inside a trace. The
+      default inlines the body: it calls ``func`` at the insertion point.
+
+
+
+   .. py:method:: generate_func_op(name: str, arg_types: list[Any], loc: Any = None) -> tuple[Any, mlir.ir.Block]
+
+      
+      Runs once per trace, before the body. Create the function op ``name``
+      taking ``arg_types``; return it and its entry block.
+
+
+
+   .. py:method:: generate_return(op: Any, values: list[Any], loc: Any = None) -> None
+
+      
+      Runs once per trace, after the body, at the end of the entry
+      block. Create the terminator of ``op`` that returns ``values``.
+
+
+
+.. py:class:: Jit
+
+   Bases: :py:obj:`mlir.dsl.core.plugin.DecoratorPlugin`
+
+
+   
+   A decorator and the function-entry operations its Python body uses.
+
+
+   .. py:method:: generate_func_op(name: str, arg_types: list[Any], loc: Any = None) -> tuple[Any, mlir.ir.Block]
+
+      
+      Runs once per trace, before the body. Create the function op ``name``
+      taking ``arg_types``; return it and its entry block.
+
+
+
+   .. py:method:: generate_return(op: Any, values: list[Any], loc: Any = None) -> None
+
+      
+      Runs once per trace, after the body, at the end of the entry
+      block. Create the terminator of ``op`` that returns ``values``.
+
+
+

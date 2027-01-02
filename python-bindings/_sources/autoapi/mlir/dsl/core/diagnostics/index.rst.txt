@@ -1,0 +1,59 @@
+mlir.dsl.core.diagnostics
+=========================
+
+.. py:module:: mlir.dsl.core.diagnostics
+
+.. autoapi-nested-parse::
+
+   
+   Diagnostics for function authoring and tracing.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   mlir.dsl.core.diagnostics.DiagId
+
+
+Module Contents
+---------------
+
+.. py:class:: DiagId
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   
+   Generic enumeration.
+
+   Derive from this class to define new enumerations.
+
+
+   .. py:attribute:: CALL_NOT_CALLABLE
+      :value: '{decorator} requires a Python function, got {got}'
+
+
+
+   .. py:attribute:: CALL_ARGUMENTS
+      :value: '{function_name}: {detail}'
+
+
+
+   .. py:attribute:: CALL_PLUGIN_REQUIRED
+      :value: '{name} needs {plugin}. {fix}'
+
+
+
+   .. py:attribute:: SCOPE_UNBOUND_NAME_IN_TRACE
+      :value: '{function_name}: unbound name {var}'
+
+
+
+   .. py:attribute:: TYPE_RETURN_MISMATCH
+      :value: 'A traced function must return None, got {got}'
+
+
+
